@@ -157,7 +157,7 @@
             <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-zinc-50 truncate">共通テスト 生物基礎 満点マスター</h1>
             <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-300 border border-teal-500/30">新課程・50/50特化</span>
           </div>
-          <p class="text-[11px] text-zinc-400 hidden sm:block">共テ文章題 537問（全41大問・読取96問）＋ ○× 600問・30分模試8回</p>
+          <p class="text-[11px] text-zinc-400 hidden sm:block">知識4択 537問 ＋ ○× 600問 ＋ 本番白冊子30分模試8回</p>
         </div>
       </div>
 
@@ -166,7 +166,7 @@
         <button id="modeBtnMcq" type="button" onclick="switchMode('mcq')"
           class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
           <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-          <span>共テ文章題 <span class="hidden sm:inline">(537問)</span></span>
+          <span>知識4択 <span class="hidden sm:inline">(537問)</span></span>
         </button>
         <button id="modeBtnTf" type="button" onclick="switchMode('tf')"
           class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
@@ -377,7 +377,7 @@
           <div>
             <label class="block text-xs font-bold text-zinc-300 mb-2">出題順</label>
             <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" data-val="unit" onclick="setCfg('order','unit')" class="cfg-order-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition">文章(大問)順</button>
+              <button type="button" data-val="unit" onclick="setCfg('order','unit')" class="cfg-order-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition">単元順</button>
               <button type="button" data-val="random" onclick="setCfg('order','random')" class="cfg-order-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition">ランダム</button>
             </div>
           </div>
@@ -402,9 +402,9 @@
           <div>
             <h2 class="text-sm font-extrabold text-zinc-100 flex items-center gap-2">
               <i data-lucide="book-open-text" class="w-4 h-4 text-teal-400"></i>
-              <span>全41大問（通常25＋実験読取16）からピンポイントで特訓</span>
+              <span>実験・データ読み取り（全16テーマ）をピンポイント特訓</span>
             </h2>
-            <p class="text-[11px] text-zinc-400 mt-0.5">苦手テーマの大問をクリックすると、そのリード文の設問だけを通しで演習できます。</p>
+            <p class="text-[11px] text-zinc-400 mt-0.5">表・グラフ・実験データが必要な読み取り問題だけを、テーマ別に集中演習できます。</p>
           </div>
         </div>
         <div id="passagePickerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
@@ -560,7 +560,7 @@
           <aside id="qPassagePane" class="lg:col-span-5 lg:sticky lg:top-20 exam-paper rounded-2xl border border-zinc-700/90 p-5 shadow-lg space-y-3">
             <div class="flex items-center justify-between gap-2 border-b border-zinc-800 pb-2.5 font-sans">
               <div class="flex items-center gap-1.5 min-w-0">
-                <span class="px-2 py-0.5 rounded bg-teal-500 text-zinc-950 text-[10px] font-extrabold shrink-0">共通テスト文章題</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-400 text-zinc-950 text-[10px] font-extrabold shrink-0">実験・データ資料</span>
                 <span id="qPassageStyle" class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700 text-[10px] font-bold shrink-0">解説文</span>
               </div>
               <span id="qPassageId" class="text-[10px] font-mono text-zinc-500 shrink-0"></span>
@@ -1043,7 +1043,7 @@ function switchMode(newMode) {
     appState.view = 'home';
   }
   renderAll();
-  showToast(newMode === 'mcq' ? '共通テスト文章題モード（537問）に切替' : '○×一問一答モード（600問）に切替');
+  showToast(newMode === 'mcq' ? '知識4択モード（537問）に切替' : '○×一問一答モード（600問）に切替');
 }
 
 function switchView(newView) {
@@ -1149,7 +1149,7 @@ function renderHome() {
   document.getElementById('quickCalcSub').textContent = `頻出の計算・グラフ ${calcCnt}問を特訓`;
 
   document.getElementById('modeDescLine').textContent = appState.mode === 'mcq'
-    ? 'リード文＋下線部ハイライト付きの共通テスト文章題（全537問・消去法チェック対応）'
+    ? '余計な文章なしでテンポよく知識を固める4択演習（全537問・実験読取のみ資料表示・消去法対応）'
     : '共通テスト頻出の正誤ポイントを高速で総点検する○×一問一答（全600問・正誤300問ずつ）';
 
   const grid = document.getElementById('unitSelectorGrid');
@@ -1230,7 +1230,7 @@ function renderHome() {
   if (appState.mode === 'mcq') {
     ppCard.classList.remove('hidden');
     const pGrid = document.getElementById('passagePickerGrid');
-    pGrid.innerHTML = Object.entries(PASSAGES).map(([pid, p]) => {
+    pGrid.innerHTML = Object.entries(PASSAGES).filter(([pid]) => pid.startsWith('P-EXP-')).map(([pid, p]) => {
       const pQs = MCQ_DATA.filter(q => q.pid === pid);
       const pCor = pQs.filter(q => ms.records[q.id]?.lastCorrect).length;
       const done = pCor === pQs.length && pQs.length > 0;
@@ -1929,7 +1929,7 @@ function renderQuiz() {
   const isShaky = !!(ms.shaky && ms.shaky[q.id]);
   const elimSet = sess.eliminated[q.id] || new Set();
 
-  document.getElementById('qModeBadge').textContent = sess.isMock ? ('⏱ ' + (sess.mockSetName || '30分 本番模試')) : (sess.mode === 'mcq' ? (q.isReading ? '📊 実験・データ読取' : '共テ文章題 4択') : '○× 一問一答');
+  document.getElementById('qModeBadge').textContent = sess.isMock ? ('⏱ ' + (sess.mockSetName || '30分 本番模試')) : (sess.mode === 'mcq' ? (q.isReading ? '📊 実験・データ読取' : '知識4択演習') : '○× 一問一答');
   document.getElementById('qCounter').textContent = `${sess.idx + 1} / ${sess.queue.length}`;
   document.getElementById('qUnitBadge').textContent = `${q.unit} ${getUnitInfo(q.unit).short}`;
   document.getElementById('qSubBadge').textContent = q.sub;
@@ -1944,7 +1944,7 @@ function renderQuiz() {
   const anchorBadge = document.getElementById('qAnchorBadge');
   const elimHint = document.getElementById('qElimHint');
 
-  if (sess.mode === 'mcq' && q.pid && PASSAGES[q.pid]) {
+  if (sess.mode === 'mcq' && q.isReading && q.pid && PASSAGES[q.pid]) {
     const p = PASSAGES[q.pid];
     passagePane.classList.remove('hidden');
     qPane.className = 'lg:col-span-7 bg-zinc-900/95 rounded-2xl border border-zinc-800 p-5 sm:p-6 space-y-5';
@@ -1987,9 +1987,9 @@ function renderQuiz() {
     document.getElementById('qStem').textContent = q.q;
   } else {
     passagePane.classList.add('hidden');
-    qPane.className = 'lg:col-span-12 bg-zinc-900/95 rounded-2xl border border-zinc-800 p-5 sm:p-6 space-y-5';
+    qPane.className = 'lg:col-span-12 max-w-4xl mx-auto w-full bg-zinc-900/95 rounded-2xl border border-zinc-800 p-5 sm:p-6 space-y-5';
     anchorBadge.classList.add('hidden');
-    elimHint.classList.add('hidden');
+    elimHint.classList.toggle('hidden', sess.mode !== 'mcq' || !!ansObj);
     document.getElementById('qStem').textContent = q.q;
   }
 
