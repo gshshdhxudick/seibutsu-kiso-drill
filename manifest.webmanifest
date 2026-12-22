@@ -1,0 +1,12 @@
+{
+  "name": "共通テスト 生物基礎 50/50 満点マスター",
+  "short_name": "生物基礎",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
